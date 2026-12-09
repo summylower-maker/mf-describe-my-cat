@@ -18,6 +18,8 @@ class EntryWriter:
 
     def run(self):
         text = self.load()
+        if not text.strip():
+            raise ValueError("entry.txt is empty, nothing to submit")
         dest = self.destination()
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8") as handle:
